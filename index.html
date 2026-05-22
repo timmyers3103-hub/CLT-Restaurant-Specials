@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CLT Specials" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>CLT Specials</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --brand: #0f172a;
+      --brand-2: #2563eb;
+      --soft: #eff6ff;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warning: #f59e0b;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.12), transparent 35%),
+        linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      font-size: 16px;
+    }
+
+    button {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app {
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 92px);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0 0 4px;
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.05;
+      margin: 0;
+      letter-spacing: -0.04em;
+    }
+
+    .date-pill {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 12px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      margin-top: 4px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: env(safe-area-inset-top);
+      z-index: 5;
+      padding: 6px 0;
+      backdrop-filter: blur(18px);
+    }
+
+    .tab {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--muted);
+      border-radius: 999px;
+      min-height: 44px;
+      padding: 8px 10px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .tab.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: white;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(10px);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .filter-grid .wide {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 14px;
+      padding: 12px;
+      min-height: 46px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--brand-2);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 14px;
+      min-height: 46px;
+      padding: 12px 14px;
+      font-weight: 900;
+      background: var(--brand);
+      color: white;
+      flex: 1;
+      min-width: 135px;
+    }
+
+    .btn.secondary {
+      background: white;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .btn.danger {
+      background: #fee2e2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .btn.small {
+      min-height: 38px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      min-width: 0;
+      flex: 0 0 auto;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .special {
+      position: relative;
+    }
+
+    .special-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .restaurant {
+      font-size: 18px;
+      font-weight: 900;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .description {
+      margin: 12px 0 0;
+      line-height: 1.4;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .chip {
+      background: var(--soft);
+      color: #1d4ed8;
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .chip.warn {
+      background: #fffbeb;
+      color: #92400e;
+    }
+
+    .chip.good {
+      background: #ecfdf5;
+      color: #166534;
+    }
+
+    .star {
+      border: 1px solid var(--line);
+      background: white;
+      min-width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .star.on {
+      background: #fef3c7;
+      border-color: #fde68a;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 28px 18px;
+      color: var(--muted);
+    }
+
+    .empty strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 10;
+      padding: 8px 12px calc(env(safe-area-inset-bottom) + 8px);
+      background: rgba(248, 250, 252, 0.9);
+      border-top: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+
+    .bottom-nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      min-height: 54px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .nav-btn span {
+      display: block;
+      font-size: 19px;
+      margin-bottom: 2px;
+    }
+
+    .nav-btn.active {
+      background: var(--brand);
+      color: white;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      min-height: 46px;
+    }
+
+    .toggle-row input {
+      width: auto;
+      min-height: auto;
+      transform: scale(1.15);
+    }
+
+    .toast {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: calc(env(safe-area-inset-bottom) + 86px);
+      z-index: 20;
+      background: #0f172a;
+      color: white;
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      font-weight: 800;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 0.2s ease;
+      pointer-events: none;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .help {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      margin: 8px 0 0;
+    }
+
+    .linkish {
+      color: var(--brand-2);
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 620px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .form-grid .full {
+        grid-column: 1 / -1;
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <p class="eyebrow">Personal Tracker</p>
+        <h1>CLT Specials</h1>
+      </div>
+      <div class="date-pill" id="todayPill">Today</div>
+    </header>
+
+    <section id="view-home">
+      <div class="summary" id="summary"></div>
+
+      <div class="tabs" aria-label="Quick views">
+        <button class="tab active" data-quick="today">Today</button>
+        <button class="tab" data-quick="all">All</button>
+        <button class="tab" data-quick="favorites">Faves</button>
+        <button class="tab" data-quick="verify">Verify</button>
+      </div>
+
+      <section class="card">
+        <div class="filter-grid">
+          <div class="wide">
+            <label for="search">Search</label>
+            <input id="search" type="search" placeholder="Restaurant, neighborhood, special..." />
+          </div>
+          <div>
+            <label for="dayFilter">Day</label>
+            <select id="dayFilter">
+              <option value="">Any day</option>
+            </select>
+          </div>
+          <div>
+            <label for="categoryFilter">Category</label>
+            <select id="categoryFilter">
+              <option value="">Any</option>
+              <option>Food</option>
+              <option>Drink</option>
+              <option>Both</option>
+            </select>
+          </div>
+          <div>
+            <label for="timeFilter">Time</label>
+            <select id="timeFilter">
+              <option value="">Any time</option>
+              <option value="morning">Morning</option>
+              <option value="lunch">Lunch</option>
+              <option value="afternoon">Afternoon</option>
+              <option value="dinner">Dinner</option>
+              <option value="late">Late Night</option>
+            </select>
+          </div>
+          <div>
+            <label for="neighborhoodFilter">Neighborhood</label>
+            <input id="neighborhoodFilter" list="neighborhoods" placeholder="South End, NoDa..." />
+          </div>
+        </div>
+      </section>
+
+      <section id="specialsList"></section>
+    </section>
+
+    <section id="view-add" class="hidden">
+      <section class="card">
+        <h2 style="margin:0 0 10px; letter-spacing:-0.03em;">Add a Special</h2>
+        <p class="help">Add what you know now. You can edit or verify it later.</p>
+      </section>
+
+      <form id="specialForm" class="card form-grid">
+        <input type="hidden" id="editId" />
+
+        <div>
+          <label for="restaurant">Restaurant</label>
+          <input id="restaurant" required placeholder="Ex: Supperland" />
+        </div>
+
+        <div>
+          <label for="neighborhood">Neighborhood</label>
+          <input id="neighborhood" list="neighborhoods" placeholder="Ex: Plaza Midwood" />
+        </div>
+
+        <div>
+          <label for="dayOfWeek">Day</label>
+          <select id="dayOfWeek" required></select>
+        </div>
+
+        <div>
+          <label for="specialType">Type</label>
+          <select id="specialType">
+            <option>Happy Hour</option>
+            <option>Lunch Special</option>
+            <option>Taco Tuesday</option>
+            <option>Wine Night</option>
+            <option>Burger Night</option>
+            <option>Wing Night</option>
+            <option>Brunch</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="cuisine">Cuisine</label>
+          <input id="cuisine" list="cuisines" placeholder="Mexican, Italian, Sushi..." />
+        </div>
+
+        <div>
+          <label for="category">Category</label>
+          <select id="category">
+            <option>Food</option>
+            <option>Drink</option>
+            <option>Both</option>
+          </select>
+        </div>
+
+        <div class="two full">
+          <div>
+            <label for="startTime">Start</label>
+            <input id="startTime" type="time" />
+          </div>
+          <div>
+            <label for="endTime">End</label>
+            <input id="endTime" type="time" />
+          </div>
+        </div>
+
+        <div class="full">
+          <label for="description">Special</label>
+          <textarea id="description" required placeholder="Ex: Half-price bottles of wine and $10 small plates."></textarea>
+        </div>
+
+        <div class="full">
+          <label for="source">Source</label>
+          <input id="source" placeholder="Instagram, website, friend, menu photo..." />
+        </div>
+
+        <div>
+          <label for="lastVerified">Last Verified</label>
+          <input id="lastVerified" type="date" />
+        </div>
+
+        <div>
+          <label for="price">Price / Deal</label>
+          <input id="price" placeholder="Ex: $10, half-price, BOGO" />
+        </div>
+
+        <div class="full">
+          <label for="notes">Notes</label>
+          <textarea id="notes" placeholder="Parking, vibe, best dish, reservation notes..."></textarea>
+        </div>
+
+        <label class="toggle-row full" for="favorite">
+          <input id="favorite" type="checkbox" />
+          <span><strong>Favorite</strong><br><span class="help">Show this in your favorites view.</span></span>
+        </label>
+
+        <div class="actions full">
+          <button class="btn" type="submit">Save Special</button>
+          <button class="btn secondary" type="button" id="resetFormBtn">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="view-data" class="hidden">
+      <section class="card">
+        <h2 style="margin:0 0 8px; letter-spacing:-0.03em;">Backup & Data</h2>
+        <p class="help">
+          This app saves data in this browser on this device. Export a backup every so often so you do not lose your list.
+        </p>
+        <div class="actions">
+          <button class="btn" id="exportBtn">Export Backup</button>
+          <button class="btn secondary" id="importBtn">Import Backup</button>
+        </div>
+        <input class="hidden" id="importFile" type="file" accept="application/json,.json" />
+      </section>
+
+      <section class="card">
+        <h3 style="margin:0 0 8px;">Starter Data</h3>
+        <p class="help">Load a few sample records to test the app. You can delete or edit them anytime.</p>
+        <div class="actions">
+          <button class="btn secondary" id="loadSamplesBtn">Load Samples</button>
+          <button class="btn danger" id="clearBtn">Clear All Data</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 style="margin:0 0 8px;">GitHub Pages Tip</h3>
+        <p class="help">
+          Upload this file as <strong>index.html</strong>. Then open the GitHub Pages URL in Safari and use Share → Add to Home Screen.
+        </p>
+      </section>
+    </section>
+
+    <datalist id="neighborhoods">
+      <option>South End</option>
+      <option>NoDa</option>
+      <option>Plaza Midwood</option>
+      <option>Dilworth</option>
+      <option>Elizabeth</option>
+      <option>Uptown</option>
+      <option>SouthPark</option>
+      <option>Ballantyne</option>
+      <option>Montford</option>
+      <option>LoSo</option>
+      <option>Wesley Heights</option>
+      <option>Camp North End</option>
+      <option>Myers Park</option>
+      <option>Huntersville</option>
+      <option>Matthews</option>
+    </datalist>
+
+    <datalist id="cuisines">
+      <option>American</option>
+      <option>Mexican</option>
+      <option>Italian</option>
+      <option>Pizza</option>
+      <option>Sushi</option>
+      <option>Thai</option>
+      <option>Indian</option>
+      <option>BBQ</option>
+      <option>Seafood</option>
+      <option>Steakhouse</option>
+      <option>Southern</option>
+      <option>Mediterranean</option>
+      <option>Bar Food</option>
+    </datalist>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-view="home"><span>🍽️</span>Specials</button>
+      <button class="nav-btn" data-view="add"><span>➕</span>Add</button>
+      <button class="nav-btn" data-view="data"><span>💾</span>Backup</button>
+      <button class="nav-btn" id="todayNavBtn"><span>📍</span>Today</button>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "clt-specials-v1";
+    const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+    const $ = (id) => document.getElementById(id);
+
+    let specials = loadSpecials();
+    let quickView = "today";
+
+    function todayName() {
+      return new Date().toLocaleDateString("en-US", { weekday: "long" });
+    }
+
+    function formatTodayPill() {
+      const now = new Date();
+      return now.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    }
+
+    function uid() {
+      return crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random());
+    }
+
+    function loadSpecials() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveSpecials() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(specials));
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function formatTime(value) {
+      if (!value) return "";
+      const [hour, minute] = value.split(":").map(Number);
+      const date = new Date();
+      date.setHours(hour, minute || 0);
+      return date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    }
+
+    function timeBucket(startTime) {
+      if (!startTime) return "";
+      const hour = Number(startTime.split(":")[0]);
+      if (hour < 11) return "morning";
+      if (hour >= 11 && hour < 14) return "lunch";
+      if (hour >= 14 && hour < 17) return "afternoon";
+      if (hour >= 17 && hour < 22) return "dinner";
+      return "late";
+    }
+
+    function daysSince(dateStr) {
+      if (!dateStr) return Infinity;
+      const start = new Date(dateStr + "T00:00:00");
+      const now = new Date();
+      return Math.floor((now - start) / (1000 * 60 * 60 * 24));
+    }
+
+    function isNeedsVerification(special) {
+      return daysSince(special.lastVerified) > 60;
+    }
+
+    function showToast(message) {
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1900);
+    }
+
+    function populateDaySelects() {
+      const dayFilter = $("dayFilter");
+      const dayOfWeek = $("dayOfWeek");
+      DAYS.forEach(day => {
+        const opt1 = document.createElement("option");
+        opt1.value = day;
+        opt1.textContent = day;
+        dayFilter.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = day;
+        opt2.textContent = day;
+        dayOfWeek.appendChild(opt2);
+      });
+      dayOfWeek.value = todayName();
+    }
+
+    function renderSummary() {
+      const todayCount = specials.filter(s => s.dayOfWeek === todayName()).length;
+      const faveCount = specials.filter(s => s.favorite).length;
+      const verifyCount = specials.filter(isNeedsVerification).length;
+
+      $("summary").innerHTML = `
+        <div class="stat"><strong>${todayCount}</strong><span>Today</span></div>
+        <div class="stat"><strong>${faveCount}</strong><span>Favorites</span></div>
+        <div class="stat"><strong>${verifyCount}</strong><span>Verify</span></div>
+      `;
+    }
+
+    function filteredSpecials() {
+      const search = $("search").value.trim().toLowerCase();
+      const day = $("dayFilter").value;
+      const category = $("categoryFilter").value;
+      const time = $("timeFilter").value;
+      const neighborhood = $("neighborhoodFilter").value.trim().toLowerCase();
+
+      return specials
+        .filter(s => {
+          if (quickView === "today" && s.dayOfWeek !== todayName()) return false;
+          if (quickView === "favorites" && !s.favorite) return false;
+          if (quickView === "verify" && !isNeedsVerification(s)) return false;
+          if (day && s.dayOfWeek !== day) return false;
+          if (category && s.category !== category) return false;
+          if (time && timeBucket(s.startTime) !== time) return false;
+          if (neighborhood && !(s.neighborhood || "").toLowerCase().includes(neighborhood)) return false;
+
+          if (search) {
+            const haystack = [
+              s.restaurant,
+              s.neighborhood,
+              s.dayOfWeek,
+              s.specialType,
+              s.category,
+              s.cuisine,
+              s.description,
+              s.source,
+              s.price,
+              s.notes
+            ].join(" ").toLowerCase();
+            if (!haystack.includes(search)) return false;
+          }
+
+          return true;
+        })
+        .sort((a, b) => {
+          if (a.dayOfWeek !== b.dayOfWeek) return DAYS.indexOf(a.dayOfWeek) - DAYS.indexOf(b.dayOfWeek);
+          return (a.startTime || "99:99").localeCompare(b.startTime || "99:99");
+        });
+    }
+
+    function renderList() {
+      renderSummary();
+
+      const list = $("specialsList");
+      const data = filteredSpecials();
+
+      if (!data.length) {
+        list.innerHTML = `
+          <div class="card empty">
+            <strong>No specials found.</strong>
+            Try clearing a filter or add your first Charlotte special.
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = data.map(s => {
+        const timeText = [formatTime(s.startTime), formatTime(s.endTime)].filter(Boolean).join(" – ");
+        const verify = isNeedsVerification(s);
+        const source = s.source ? `<span class="chip">Source: ${escapeHtml(s.source)}</span>` : "";
+        const price = s.price ? `<span class="chip good">${escapeHtml(s.price)}</span>` : "";
+        const cuisine = s.cuisine ? `<span class="chip">${escapeHtml(s.cuisine)}</span>` : "";
+
+        return `
+          <article class="card special">
+            <div class="special-top">
+              <div>
+                <h3 class="restaurant">${escapeHtml(s.restaurant)}</h3>
+                <p class="meta">
+                  ${escapeHtml(s.dayOfWeek || "")}${timeText ? " • " + escapeHtml(timeText) : ""}
+                  ${s.neighborhood ? "<br>" + escapeHtml(s.neighborhood) : ""}
+                </p>
+              </div>
+              <button class="star ${s.favorite ? "on" : ""}" onclick="toggleFavorite('${s.id}')" aria-label="Toggle favorite">
+                ${s.favorite ? "★" : "☆"}
+              </button>
+            </div>
+            <p class="description">${escapeHtml(s.description)}</p>
+            <div class="chips">
+              <span class="chip">${escapeHtml(s.specialType || "Special")}</span>
+              <span class="chip">${escapeHtml(s.category || "Both")}</span>
+              ${cuisine}
+              ${price}
+              ${verify ? '<span class="chip warn">Needs Verification</span>' : '<span class="chip good">Verified</span>'}
+              ${source}
+            </div>
+            ${s.notes ? `<p class="help"><strong>Notes:</strong> ${escapeHtml(s.notes)}</p>` : ""}
+            <div class="actions">
+              <button class="btn small secondary" onclick="editSpecial('${s.id}')">Edit</button>
+              <button class="btn small danger" onclick="deleteSpecial('${s.id}')">Delete</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function getFormData() {
+      const now = new Date().toISOString();
+      const id = $("editId").value || uid();
+      const existing = specials.find(s => s.id === id);
+
+      return {
+        id,
+        restaurant: $("restaurant").value.trim(),
+        neighborhood: $("neighborhood").value.trim(),
+        dayOfWeek: $("dayOfWeek").value,
+        startTime: $("startTime").value,
+        endTime: $("endTime").value,
+        specialType: $("specialType").value,
+        cuisine: $("cuisine").value.trim(),
+        category: $("category").value,
+        description: $("description").value.trim(),
+        source: $("source").value.trim(),
+        lastVerified: $("lastVerified").value,
+        price: $("price").value.trim(),
+        notes: $("notes").value.trim(),
+        favorite: $("favorite").checked,
+        createdAt: existing ? existing.createdAt : now,
+        updatedAt: now
+      };
+    }
+
+    function resetForm() {
+      $("specialForm").reset();
+      $("editId").value = "";
+      $("dayOfWeek").value = todayName();
+      $("lastVerified").value = new Date().toISOString().slice(0, 10);
+      $("specialForm").querySelector("button[type='submit']").textContent = "Save Special";
+    }
+
+    function editSpecial(id) {
+      const s = specials.find(item => item.id === id);
+      if (!s) return;
+
+      $("editId").value = s.id;
+      $("restaurant").value = s.restaurant || "";
+      $("neighborhood").value = s.neighborhood || "";
+      $("dayOfWeek").value = s.dayOfWeek || todayName();
+      $("startTime").value = s.startTime || "";
+      $("endTime").value = s.endTime || "";
+      $("specialType").value = s.specialType || "Other";
+      $("cuisine").value = s.cuisine || "";
+      $("category").value = s.category || "Both";
+      $("description").value = s.description || "";
+      $("source").value = s.source || "";
+      $("lastVerified").value = s.lastVerified || "";
+      $("price").value = s.price || "";
+      $("notes").value = s.notes || "";
+      $("favorite").checked = Boolean(s.favorite);
+
+      $("specialForm").querySelector("button[type='submit']").textContent = "Update Special";
+      setView("add");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteSpecial(id) {
+      if (!confirm("Delete this special?")) return;
+      specials = specials.filter(s => s.id !== id);
+      saveSpecials();
+      renderList();
+      showToast("Deleted");
+    }
+
+    function toggleFavorite(id) {
+      specials = specials.map(s => s.id === id ? { ...s, favorite: !s.favorite, updatedAt: new Date().toISOString() } : s);
+      saveSpecials();
+      renderList();
+    }
+
+    function setView(view) {
+      $("view-home").classList.toggle("hidden", view !== "home");
+      $("view-add").classList.toggle("hidden", view !== "add");
+      $("view-data").classList.toggle("hidden", view !== "data");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === view);
+      });
+
+      if (view === "home") renderList();
+    }
+
+    function setQuickView(value) {
+      quickView = value;
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.quick === value);
+      });
+
+      if (value === "today") {
+        $("dayFilter").value = "";
+      }
+
+      renderList();
+    }
+
+    function exportBackup() {
+      const payload = {
+        app: "CLT Specials",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        specials
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const date = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `clt-specials-backup-${date}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup exported");
+    }
+
+    function importBackup(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const imported = Array.isArray(parsed) ? parsed : parsed.specials;
+          if (!Array.isArray(imported)) throw new Error("Invalid backup");
+          specials = imported;
+          saveSpecials();
+          renderList();
+          showToast("Backup imported");
+          setView("home");
+        } catch (error) {
+          alert("That file does not look like a valid CLT Specials backup.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function loadSamples() {
+      const samples = [
+        {
+          id: uid(),
+          restaurant: "Example Taqueria",
+          neighborhood: "Plaza Midwood",
+          dayOfWeek: "Tuesday",
+          startTime: "17:00",
+          endTime: "20:00",
+          specialType: "Taco Tuesday",
+          cuisine: "Mexican",
+          category: "Both",
+          description: "$3 tacos and discounted margaritas. Replace this with a real spot.",
+          source: "Sample",
+          lastVerified: new Date().toISOString().slice(0, 10),
+          price: "$3 tacos",
+          notes: "Sample record only.",
+          favorite: true,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        },
+        {
+          id: uid(),
+          restaurant: "Example Wine Bar",
+          neighborhood: "South End",
+          dayOfWeek: "Wednesday",
+          startTime: "16:00",
+          endTime: "18:00",
+          specialType: "Wine Night",
+          cuisine: "American",
+          category: "Drink",
+          description: "Half-price bottles of wine. Replace this with a real spot.",
+          source: "Sample",
+          lastVerified: "",
+          price: "Half-price",
+          notes: "Sample record only.",
+          favorite: false,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        },
+        {
+          id: uid(),
+          restaurant: "Example Burger Joint",
+          neighborhood: "NoDa",
+          dayOfWeek: todayName(),
+          startTime: "11:30",
+          endTime: "14:00",
+          specialType: "Lunch Special",
+          cuisine: "American",
+          category: "Food",
+          description: "$10 burger and fries lunch special. Replace this with a real spot.",
+          source: "Sample",
+          lastVerified: new Date().toISOString().slice(0, 10),
+          price: "$10",
+          notes: "Sample record only.",
+          favorite: false,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        }
+      ];
+
+      specials = [...samples, ...specials];
+      saveSpecials();
+      renderList();
+      showToast("Samples loaded");
+      setView("home");
+    }
+
+    function init() {
+      $("todayPill").textContent = formatTodayPill();
+      populateDaySelects();
+      resetForm();
+      renderList();
+
+      document.querySelectorAll(".nav-btn[data-view]").forEach(btn => {
+        btn.addEventListener("click", () => setView(btn.dataset.view));
+      });
+
+      $("todayNavBtn").addEventListener("click", () => {
+        setView("home");
+        setQuickView("today");
+        $("search").value = "";
+        $("dayFilter").value = "";
+        $("categoryFilter").value = "";
+        $("timeFilter").value = "";
+        $("neighborhoodFilter").value = "";
+      });
+
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.addEventListener("click", () => setQuickView(tab.dataset.quick));
+      });
+
+      ["search", "dayFilter", "categoryFilter", "timeFilter", "neighborhoodFilter"].forEach(id => {
+        $(id).addEventListener("input", renderList);
+        $(id).addEventListener("change", renderList);
+      });
+
+      $("specialForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const data = getFormData();
+
+        if (!data.restaurant || !data.description) {
+          alert("Restaurant and Special are required.");
+          return;
+        }
+
+        const existingIndex = specials.findIndex(s => s.id === data.id);
+        if (existingIndex >= 0) {
+          specials[existingIndex] = data;
+          showToast("Special updated");
+        } else {
+          specials.unshift(data);
+          showToast("Special saved");
+        }
+
+        saveSpecials();
+        resetForm();
+        setView("home");
+      });
+
+      $("resetFormBtn").addEventListener("click", resetForm);
+      $("exportBtn").addEventListener("click", exportBackup);
+      $("importBtn").addEventListener("click", () => $("importFile").click());
+      $("importFile").addEventListener("change", event => {
+        const file = event.target.files[0];
+        if (file) importBackup(file);
+        event.target.value = "";
+      });
+
+      $("loadSamplesBtn").addEventListener("click", loadSamples);
+
+      $("clearBtn").addEventListener("click", () => {
+        if (!confirm("Clear all specials from this device? Export a backup first if you want to keep them.")) return;
+        specials = [];
+        saveSpecials();
+        renderList();
+        showToast("All data cleared");
+        setView("home");
+      });
+    }
+
+    window.editSpecial = editSpecial;
+    window.deleteSpecial = deleteSpecial;
+    window.toggleFavorite = toggleFavorite;
+
+    init();
+  </script>
+</body>
+</html>
